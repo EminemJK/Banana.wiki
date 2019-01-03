@@ -20,17 +20,19 @@ Create entity：
        public string Name { get; set; }
        public int Sex { get; set; }
        public int ClassId { get; set; }
-        [Computed]
+       [Computed]
        public DateTime Createtime { get; set; }
+       [Column("UserNameFiel")]
+       public string UserName { get; set; }
    }
 ```
 Attribute description：
 *  Table：Defines the name of a table to use in Dapper commands.
-*  Key：Specifies that this field is a primary key in the database（"Oracle" needs to set up the sequence）
-*  ExplicitKey：Specifies that this field is a explicitly set primary key in the database
-*  Computed：Specifies that this is a computed column, This column is not updated
+*  Key：Specifies that this field is a primary key in the database（"Oracle" needs to set up the sequence）.
+*  ExplicitKey：Specifies that this field is a explicitly set primary key in the database.
+*  Computed：Specifies that this is a computed column, This column is not updated.
 *  Write：Specifies whether a field is writable in the database.
-
+*  Column：Specifies that this is a column name.
 #### Repository and use
 ``` csharp
    var repo = new Repository<Student>();
