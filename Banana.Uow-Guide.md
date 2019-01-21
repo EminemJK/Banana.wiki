@@ -64,6 +64,15 @@ Attribute description：
     //Execute insert SQL.
     int res = repo.Execute(sql,param);
 ```
+#### 3.2 Used to access multiple databases
+``` csharp
+    ConnectionBuilder.ConfigRegist("strConnA", DBType.SqlServer2012, "readKey");
+    ConnectionBuilder.ConfigRegist("strConnB", DBType.SqlServer2012, "wirteKey");
+    
+    var userInfo_ReadRepo = new Repository<Student>(readKey); 
+    var userInfo_WirteRepo = new Repository<Student>(wirteKey);
+    Your code ……
+```
 #### Unit of work
 ``` csharp
 using (UnitOfWork uow = new UnitOfWork())
@@ -82,5 +91,19 @@ using (UnitOfWork uow = new UnitOfWork())
        {
             uow.Rollback();
        }
+}
+```
+Used to access multiple databases
+``` csharp
+using (UnitOfWork uow = new UnitOfWork(IDbConnection context))
+{
+      Your code
+}
+```
+OR
+``` csharp
+using (UnitOfWork uow = new UnitOfWork("dbKey"))
+{
+      Your code
 }
 ```
