@@ -34,7 +34,7 @@ Attribute description：
 *  Write：Specifies whether a field is writable in the database.
 *  Column：Specifies that this is a column name.
 #### Repository and use
-#### 3.2 CRUD
+#### 3.1 CRUD
 ``` csharp
     var repo = new Repository<Student>();
     //Returns a single entity by a single id from table "Ts". 
