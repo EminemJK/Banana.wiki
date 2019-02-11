@@ -34,19 +34,20 @@ Attribute description：
 *  Write：Specifies whether a field is writable in the database.
 *  Column：Specifies that this is a column name.
 #### Repository and use
+#### 3.2 CRUD
 ``` csharp
-   var repo = new Repository<Student>();
-   //Returns a single entity by a single id from table "Ts". 
-   var model = repo.Query(7);
+    var repo = new Repository<Student>();
+    //Returns a single entity by a single id from table "Ts". 
+    var model = repo.Query(7);
 
-   //returning the data list typed as T.
-   var list = repo.QueryList("where Name like @Name", new { Name = "%EminemJK%" });
+    //returning the data list typed as T.
+    var list = repo.QueryList("where Name like @Name", new { Name = "%EminemJK%" });
 
-   //returning the paging data typed as T
-   var page1 = repo.QueryList(1,5);
-   var page2 = repo.QueryList(2,5);
-   … …
-   var page0 = repo.QueryList(1, 10, "where ID>@Id", new { Id = 2 }, "id", false);
+    //returning the paging data typed as T
+    var page1 = repo.QueryList(1,5);
+    var page2 = repo.QueryList(2,5);
+    … …
+    var page0 = repo.QueryList(1, 10, "where ID>@Id", new { Id = 2 }, "id", false);
 
     //Delete entity in table "Ts".
     boo b = repo.Delete(model);
@@ -66,11 +67,13 @@ Attribute description：
 ```
 #### 3.2 Used to access multiple databases
 ``` csharp
-    ConnectionBuilder.ConfigRegist("strConnA", DBType.SqlServer2012, "readKey");
-    ConnectionBuilder.ConfigRegist("strConnB", DBType.SqlServer2012, "wirteKey");
+    var dbA = "dbStoreA";
+    var dbB = "dbStoreA";
+    ConnectionBuilder.ConfigRegist("strConnA", DBType.SqlServer2012, dbA);
+    ConnectionBuilder.ConfigRegist("strConnB", DBType.SqlServer2012, dbB);
     
-    var userInfo_ReadRepo = new Repository<Student>(readKey); 
-    var userInfo_WirteRepo = new Repository<Student>(wirteKey);
+    var userInfo_ReadRepo = new Repository<Student>(dbA); 
+    var userInfo_WirteRepo = new Repository<Student>(dbA);
     Your code ……
 ```
 #### Unit of work
