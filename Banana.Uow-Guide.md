@@ -33,6 +33,7 @@ Attribute description：
 *  Computed：Specifies that this is a computed column, This column is not updated.
 *  Write：Specifies whether a field is writable in the database.
 *  Column：Specifies that this is a column name.
+*  ExceptUpdate: Specifies that no Upate operation is required for this column.
 #### Repository and use
 #### 3.1 CRUD
 ``` csharp
